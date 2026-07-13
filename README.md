@@ -16,6 +16,10 @@ Modern web teknolojileri (Next.js & Prisma) kullanılarak geliştirilmiş, futbo
 |:---------:|:--------------:|:---------------:|
 | ![Ana Sayfa](docs/ss1.png) | ![Oyuncu](docs/ss2.png) | ![Taktik](docs/ss3.png) |
 
+| Diğer Görünümler 1 | Diğer Görünümler 2 |
+|:---------:|:--------------:|
+| ![Ekran 4](docs/ss4.png) | ![Ekran 5](docs/ss5.png) |
+
 ---
 
 ## 🚀 Projeyi Çalıştırma (Kurulum)
