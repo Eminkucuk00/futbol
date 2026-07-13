@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  teams        Team[]
+}
+
+model Team {
+  id           String     @id @default(cuid())
+  name         String
+  budget       Float      @default(50000000)
+  formation    String     @default("4-3-3")
+  userId       String
+  user         User       @relation(fields: [userId], references: [id])
+  players      Player[]
+  lineups      Lineup[]
+  transfersOut Transfer[] @relation("SellerTeam")
+  transfersIn  Transfer[] @relation("BuyerTeam")
+}
+
+model Player {
+  id               String    @id @default(cuid())
+  externalId       String?   @unique // football-data.org id
+  name             String
+  position         String
+  age              Int
+  birthDate        DateTime?
+  rating           Int
+  goals            Int       @default(0)
+  assists          Int       @default(0)
+  minutesPlayed    Int       @default(0)
+  contractUntil    DateTime?
+  photoUrl         String?
+  marketValue      Float     @default(0)
+  transfermarktUrl String?   // fuzzy-match sonucu otomatik doldurulur
+  teamId           String?
+  team             Team?     @relation(fields: [teamId], references: [id])
+  transfers        Transfer[]
+}
+
+// Bir kereye mahsus import edilen açık eşleştirme verisi
+model PlayerIdentity {
+  id               String    @id @default(cuid())
+  name             String
+  birthDate        DateTime?
+  transfermarktUrl String
+  @@index([name])
+}
+
+model Lineup {
+  id        String   @id @default(cuid())
+  name      String
+  formation String
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id])
+  positions LineupPosition[]
+  createdAt DateTime @default(now())
+}
+
+model LineupPosition {
+  id        String  @id @default(cuid())
+  lineupId  String
+  lineup    Lineup  @relation(fields: [lineupId], references: [id])
+  playerId  String
+  x         Float
+  y         Float
+  roleLabel String
+}
+
+model Transfer {
+  id         String   @id @default(cuid())
+  playerId   String
+  player     Player   @relation(fields: [playerId], references: [id])
+  fromTeamId String?
+  fromTeam   Team?    @relation("SellerTeam", fields: [fromTeamId], references: [id])
+  toTeamId   String?
+  toTeam     Team?    @relation("BuyerTeam", fields: [toTeamId], references: [id])
+  price      Float
+  status     String   // "listed" | "pending" | "completed" | "cancelled"
+  createdAt  DateTime @default(now())
+}
