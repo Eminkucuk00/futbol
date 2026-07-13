@@ -14,7 +14,7 @@ Modern web teknolojileri (Next.js & Prisma) kullanılarak geliştirilmiş, futbo
 
 | Kadro Ana Sayfası | Oyuncu Ekleme / Düzenleme | Taktiksel Görünüm |
 |:---------:|:--------------:|:---------------:|
-| *(Görsel eklenecek)* | *(Görsel eklenecek)* | *(Görsel eklenecek)* |
+| ![Ana Sayfa](docs/ss1.png) | ![Oyuncu](docs/ss2.png) | ![Taktik](docs/ss3.png) |
 
 ---
 
