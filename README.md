@@ -6,6 +6,12 @@
 
 ---
 
+### 🔴 [▶ UYGULAMAYI ÇALIŞTIR (Canlı Demo)](#)
+
+> Yukarıdaki linke tıklayarak uygulamanın canlı sürümüne ulaşabilirsiniz. (Lütfen kendi linkiniz ile güncelleyin)
+
+---
+
 Modern web teknolojileri (Next.js & Prisma) kullanılarak geliştirilmiş, futbol takımlarının kadrolarını yönetmek, oyuncu verilerini veritabanında tutmak ve taktiksel dizilişleri organize etmek amacıyla tasarlanmış Full-Stack bir web uygulamasıdır. 
 
 ---
